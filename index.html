@@ -1,0 +1,154 @@
+<<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSR Agency — Lancer une Prospection</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0b0b0f; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background-image: radial-gradient(ellipse at 20% 50%, rgba(0,200,255,0.04) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(180,180,220,0.05) 0%, transparent 60%); }
+    .wrapper { width: 100%; max-width: 500px; }
+    .header { text-align: center; margin-bottom: 32px; }
+    .logo-container { display: inline-block; background: linear-gradient(135deg, #1a1a24 0%, #111118 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px 32px; margin-bottom: 18px; box-shadow: 0 4px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05); }
+    .logo-container img { height: 56px; width: auto; display: block; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); }
+    .header-title { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.35); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
+    .header-subtitle { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.85); letter-spacing: -0.3px; }
+    .card { background: linear-gradient(145deg, #16161f 0%, #111117 100%); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 36px; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04); position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,200,255,0.3), rgba(180,180,220,0.3), transparent); }
+    .form-group { margin-bottom: 20px; }
+    label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+    label .icon { font-size: 14px; opacity: 0.7; }
+    input, select { width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 400; color: rgba(255,255,255,0.9); outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+    input::placeholder { color: rgba(255,255,255,0.2); font-weight: 300; }
+    input:focus, select:focus { border-color: rgba(0,200,255,0.5); background: rgba(0,200,255,0.04); box-shadow: 0 0 0 3px rgba(0,200,255,0.08); }
+    select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    select option { background: #1a1a24; color: rgba(255,255,255,0.9); }
+    .hint { font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 5px; padding-left: 2px; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent); margin: 24px 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn-submit { width: 100%; padding: 14px; margin-top: 8px; background: linear-gradient(135deg, #00c8ff 0%, #0088cc 100%); color: #000; border: none; border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(0,200,255,0.25); }
+    .btn-submit::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.4s; }
+    .btn-submit:hover::before { left: 100%; }
+    .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,200,255,0.4); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { background: linear-gradient(135deg, #1a3a45 0%, #122533 100%); color: rgba(255,255,255,0.3); cursor: not-allowed; transform: none; box-shadow: none; }
+    #status { margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 13px; line-height: 1.5; display: none; text-align: center; }
+    #status.info { background: rgba(0,150,255,0.08); border: 1px solid rgba(0,150,255,0.2); color: #60b4ff; display: block; }
+    #status.success { background: rgba(0,200,100,0.08); border: 1px solid rgba(0,200,100,0.2); color: #00e577; display: block; }
+    #status.error { background: rgba(255,60,60,0.08); border: 1px solid rgba(255,60,60,0.2); color: #ff6b6b; display: block; }
+    .footer { text-align: center; margin-top: 20px; font-size: 11px; color: rgba(255,255,255,0.15); letter-spacing: 0.5px; }
+    .footer span { color: rgba(0,200,255,0.4); }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="logo-container">
+        <img src="https://raw.githubusercontent.com/DSR-ed/dsr-questionnaires/main/dsr-logo.png" alt="DSR Agency" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div style="display:none;font-size:28px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,0.9)">DSR</div>
+      </div>
+      <div class="header-title">Automatisation</div>
+      <div class="header-subtitle">Lancer une Prospection Google Maps</div>
+    </div>
+
+    <div class="card">
+      <form id="prospectionForm" autocomplete="off">
+        <div class="form-group">
+          abel><span class="icon">🔍</span> Terme(s) de recherche <span style="color:#ff4444">*</span></label>
+          <input type="text" id="search_terms" name="search_terms" placeholder="ex: plombier, électricien, carreleur..." required>
+          <div class="hint">Métier ou activité à prospecter sur Google Maps</div>
+        </div>
+
+        <div class="form-group">
+          abel><span class="icon">📍</span> Localisation <span style="color:#ff4444">*</span></label>
+          <input type="text" id="location" name="location" placeholder="ex: Auxerre 89000, Lyon, Paris 75001..." required>
+          <div class="hint">Ville, code postal ou région cible</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="form-group">
+            abel><span class="icon">📊</span> Nb de résultats</label>
+            <select id="max_results" name="max_results">
+              <option value="10">10 prospects</option>
+              <option value="20" selected>20 prospects</option>
+              <option value="50">50 prospects</option>
+              <option value="100">100 prospects</option>
+            </select>
+          </div>
+          <div class="form-group">
+            abel><span class="icon">🌐</span> Langue</label>
+            <select id="language" name="language">
+              <option value="fr" selected>Français (FR)</option>
+              <option value="en">Anglais (EN)</option>
+              <option value="de">Allemand (DE)</option>
+              <option value="es">Espagnol (ES)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">🚀&nbsp; Lancer la prospection</button>
+        <div id="status"></div>
+      </form>
+    </div>
+
+    <div class="footer">
+      Propulsé par <span>Make × Apify × Airtable</span> — DSR Agency © 2026
+    </div>
+  </div>
+
+  <script>
+    const MAKE_WEBHOOK = "https://hook.eu1.make.com/6jcjt97aqbdseay0pox1uq2c9phqw56y";
+
+    function setStatus(message, type) {
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = message;
+      statusEl.className = type;
+    }
+
+    document.getElementById('prospectionForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '⏳&nbsp; Lancement en cours...';
+
+      const searchTerm = document.getElementById('search_terms').value.trim();
+      const location   = document.getElementById('location').value.trim();
+      const maxResults = parseInt(document.getElementById('max_results').value) || 20;
+      const language   = document.getElementById('language').value;
+
+      try {
+        setStatus('🔍 Scraping en cours, merci de patienter (1 à 3 min)...', 'info');
+
+        const webhookRes = await fetch(MAKE_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            search_terms: searchTerm,
+            location:     location,
+            max_results:  maxResults,
+            language:     language,
+            timestamp:    new Date().toISOString(),
+            source:       'DSR Prospection Form'
+          })
+        });
+
+        if (!webhookRes.ok) throw new Error('Make webhook erreur : ' + webhookRes.status);
+
+        setStatus('✅ Prospection terminée ! Les prospects ont été importés dans Airtable. Un e-mail de confirmation vous a été envoyé à contact@dsr-agency.com.', 'success');
+        document.getElementById('prospectionForm').reset();
+        document.getElementById('max_results').value = '20';
+        document.getElementById('language').value = 'fr';
+
+      } catch (err) {
+        setStatus('❌ Erreur : ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🚀&nbsp; Lancer la prospection';
+      }
+    });
+  </script>
+</body>
+</html>
